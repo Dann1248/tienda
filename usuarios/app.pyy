@@ -1,0 +1,18 @@
+from flask import Flask, request, jsonify
+
+app = Flask(__name__)
+
+usuarios = []
+
+@app.route('/usuarios', methods=['GET'])
+def get_usuarios():
+    return jsonify(usuarios)
+
+@app.route('/usuarios', methods=['POST'])
+def crear_usuario():
+    data = request.json
+    usuarios.append(data)
+    return jsonify({"mensaje": "usuario creado"}), 201
+
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port=5001)
